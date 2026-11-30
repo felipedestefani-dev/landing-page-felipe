@@ -606,11 +606,17 @@ h2 {
   list-style: none;
   margin: 0;
   padding: 0;
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 24px;
-  align-items: end;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 40px 48px;
   text-align: center;
+}
+
+.device-row li {
+  flex: 0 0 auto;
+  min-width: 0;
 }
 
 .device-row h3 {
@@ -619,17 +625,12 @@ h2 {
   font-weight: 500;
 }
 
-.shell {
+.frame {
   position: relative;
   margin-inline: auto;
-  border: 1px solid var(--line-strong);
-  background: #0f0f0f;
-  box-shadow:
-    0 28px 56px -32px rgba(var(--accent-rgb), 0.45),
-    inset 0 0 0 1px rgba(255, 255, 255, 0.04);
 }
 
-.shell span {
+.glass {
   display: block;
   width: 100%;
   height: 100%;
@@ -639,77 +640,113 @@ h2 {
     #070b10;
 }
 
-.shell-phone {
-  width: 132px;
-  height: 268px;
-  padding: 8px;
-  border-radius: 28px;
+.frame-phone,
+.frame-tablet,
+.frame-pc .monitor {
+  border: 1px solid var(--line-strong);
+  background: #111;
+  box-shadow:
+    0 28px 56px -32px rgba(var(--accent-rgb), 0.45),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.04);
 }
 
-.shell-phone::before {
-  content: "";
+.frame-phone {
+  width: 108px;
+  aspect-ratio: 9 / 19.5;
+  height: auto;
+  padding: 6px;
+  border-radius: 26px;
+  border-width: 3px;
+  border-color: #1c1c1c;
+}
+
+.frame-phone .glass {
+  border-radius: 20px;
+}
+
+.frame-phone .notch {
   position: absolute;
-  top: 14px;
+  top: 12px;
   left: 50%;
   z-index: 1;
-  width: 48px;
-  height: 12px;
+  width: 38px;
+  height: 10px;
   border-radius: 999px;
   background: #000;
   transform: translateX(-50%);
 }
 
-.shell-phone span {
+.frame-phone .home {
+  position: absolute;
+  bottom: 11px;
+  left: 50%;
+  z-index: 1;
+  width: 28px;
+  height: 3px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.28);
+  transform: translateX(-50%);
+}
+
+.frame-tablet {
+  width: 168px;
+  aspect-ratio: 3 / 4;
+  height: auto;
+  padding: 10px;
   border-radius: 20px;
 }
 
-.shell-tablet {
-  width: 196px;
-  height: 268px;
-  padding: 10px;
-  border-radius: 22px;
+.frame-tablet .glass {
+  border-radius: 12px;
 }
 
-.shell-tablet span {
-  border-radius: 14px;
+.frame-pc {
+  width: 248px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 
-.shell-pc {
-  width: min(300px, 100%);
-  height: 172px;
-  padding: 8px 8px 12px;
-  border-radius: 12px 12px 6px 6px;
-  margin-bottom: 56px;
+.frame-pc .monitor {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  height: auto;
+  padding: 8px 8px 18px;
+  border-radius: 12px;
 }
 
-.shell-pc::before {
-  content: "";
-  position: absolute;
-  top: 100%;
-  left: 0;
-  right: 0;
-  height: 7px;
-  background: #111;
-  border-radius: 0 0 3px 3px;
-}
-
-.shell-pc::after {
-  content: "";
-  position: absolute;
-  top: calc(100% + 6px);
-  left: -10%;
-  right: -10%;
-  height: 26px;
-  border-radius: 0 0 10px 10px;
-  background:
-    linear-gradient(90deg, transparent 42%, #2a2a2a 42%, #2a2a2a 58%, transparent 58%) 50% 70% / 36% 8px no-repeat,
-    linear-gradient(#2a2a2a, #161616);
-  clip-path: polygon(5% 0, 95% 0, 100% 100%, 0 100%);
-  box-shadow: 0 8px 16px -8px rgba(0, 0, 0, 0.45);
-}
-
-.shell-pc span {
+.frame-pc .monitor .glass {
   border-radius: 6px;
+}
+
+.frame-pc .cam {
+  position: absolute;
+  bottom: 6px;
+  left: 50%;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #3a3a3a;
+  box-shadow: inset 0 0 0 1.5px #222;
+  transform: translateX(-50%);
+}
+
+.frame-pc .neck {
+  width: 42px;
+  height: 26px;
+  margin-top: -1px;
+  background: linear-gradient(#3a3a3a, #1d1d1d);
+  clip-path: polygon(22% 0, 78% 0, 100% 100%, 0 100%);
+}
+
+.frame-pc .base {
+  width: 108px;
+  height: 8px;
+  margin-top: -2px;
+  border-radius: 6px 6px 3px 3px;
+  background: linear-gradient(#2a2a2a, #151515);
+  box-shadow: 0 8px 14px -8px rgba(0, 0, 0, 0.55);
 }
 
 /* O que está incluso */
@@ -1192,7 +1229,7 @@ h2 {
   }
 
   .device-row {
-    gap: 32px 16px;
+    gap: 36px 28px;
   }
 
   .flow-step {
@@ -1279,13 +1316,14 @@ h2 {
   }
 
   .features,
-  .projects,
-  .device-row {
+  .projects {
     grid-template-columns: 1fr;
   }
 
   .device-row {
-    justify-items: center;
+    flex-direction: column;
+    align-items: center;
+    gap: 40px;
   }
 
   .flow-step {
