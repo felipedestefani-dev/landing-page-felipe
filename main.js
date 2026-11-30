@@ -2,7 +2,7 @@
 const site = {
   email: "",
   whatsapp: "5519989599014",
-  instagram: "",
+  instagram: "linhaacriativadigital",
   linkedin: "",
 };
 
@@ -140,204 +140,16 @@ if (finePointer && !reduceMotion) {
   });
 }
 
-const telas = document.querySelector(".telas");
-const deviceTabs = document.querySelector(".device-tabs");
-const device = document.querySelector("#device");
+const flowSteps = [...document.querySelectorAll(".flow-step")];
 
-if (telas && deviceTabs && device) {
-  const pin = telas.querySelector(".telas-pin");
-  const stage = device.parentElement;
-  const screen = device.querySelector(".device-screen");
-  const tabs = [...deviceTabs.querySelectorAll("[data-device]")];
-  const frames = tabs.map((tab) => device.querySelector(`[data-screen="${tab.dataset.device}"]`));
-
-  const sizes = {};
-
-  const fitFrame = (frame) => {
-    const { width, height } = sizes[frame.dataset.screen];
-    const realWidth = Number(frame.dataset.width);
-    const scale = width / realWidth;
-    frame.style.width = `${realWidth}px`;
-    frame.style.height = `${(height - frame.offsetTop) / scale}px`;
-    frame.style.transform = `scale(${scale})`;
-  };
-
-  const fitFrames = () => {
-    const current = device.dataset.device;
-    device.style.transition = "none";
-    tabs.forEach((tab) => {
-      device.dataset.device = tab.dataset.device;
-      sizes[tab.dataset.device] = { width: screen.clientWidth, height: screen.clientHeight };
-    });
-    device.dataset.device = current;
-    void device.offsetWidth;
-    device.style.transition = "";
-    frames.forEach(fitFrame);
-  };
-
-  const fitDevice = () => {
-    const base = parseFloat(getComputedStyle(stage).getPropertyValue("--base"));
-    const stageH = stage.clientHeight;
-    const pcW = Math.min(1000, stage.clientWidth / 1.18, (stageH - 24) * 1.6);
-    const pcH = pcW * 0.625 + 16;
-    const below = pin.getBoundingClientRect().bottom - stage.getBoundingClientRect().top - pcH;
-    stage.style.setProperty("--pc-w", `${pcW}px`);
-    device.style.setProperty("--fit", String(Math.min(1, stageH / base)));
-    telas.style.marginBottom = `${-Math.max(0, below - 40)}px`;
-    fitFrames();
-  };
-
-  new ResizeObserver(fitDevice).observe(stage);
-
-  const showDevice = (name) => {
-    if (device.dataset.device === name) return;
-    device.dataset.device = name;
-    tabs.forEach((tab) => tab.setAttribute("aria-selected", String(tab.dataset.device === name)));
-    frames.forEach((frame) => {
-      const active = frame.dataset.screen === name;
-      frame.classList.toggle("is-active", active);
-      frame.toggleAttribute("inert", !active);
-    });
-  };
-
-  const pinDistance = () => telas.offsetHeight - pin.offsetHeight;
-
-  const frameReady = (frame) => {
-    const doc = frame.contentDocument;
-    return Boolean(doc && doc.readyState === "complete" && frame.contentWindow.exemplo);
-  };
-
-  const loadNext = (index) => {
-    const next = frames[index + 1];
-    if (next && !next.src) next.src = next.dataset.src;
-  };
-
-  const startFrames = () => loadNext(-1);
-
-  let tourProgress = 0;
-  let inView = false;
-
-  let warmIndex = -1;
-
-  const playFrame = (frame, index) => {
-    if (!frameReady(frame)) return;
-    const live = inView && frame.classList.contains("is-active");
-    frame.contentWindow.exemplo.idle(!live);
-    if (live || (inView && index === warmIndex)) frame.contentWindow.exemplo.tour(tourProgress);
-  };
-
-  const updateTelas = () => {
-    if (window.scrollY > 0) startFrames();
-    const rect = telas.getBoundingClientRect();
-    inView = rect.bottom > 0 && rect.top < window.innerHeight;
-    if (!inView) {
-      frames.forEach(playFrame);
-      return;
-    }
-    tourProgress = Math.min(1, Math.max(0, (header.offsetHeight - rect.top) / pinDistance()));
-    const progress = tourProgress * tabs.length;
-    const index = Math.min(tabs.length - 1, Math.floor(progress));
-    const seg = Math.min(1, progress - index);
-    warmIndex = seg > 0.8 ? index + 1 : seg < 0.2 ? index - 1 : -1;
-    showDevice(tabs[index].dataset.device);
-    deviceTabs.style.setProperty("--seg", seg.toFixed(3));
-    frames.forEach(playFrame);
-  };
-
-  let ticking = false;
-  const requestUpdate = () => {
-    if (ticking) return;
-    ticking = true;
-    requestAnimationFrame(() => {
-      ticking = false;
-      updateTelas();
-    });
-  };
-
-  window.addEventListener("scroll", requestUpdate, { passive: true });
-  window.addEventListener("resize", requestUpdate);
-
-  tabs.forEach((tab, index) => {
-    tab.addEventListener("click", () => {
-      const start = telas.getBoundingClientRect().top + window.scrollY - header.offsetHeight;
-      const top = start + pinDistance() * ((index + 0.02) / tabs.length);
-      window.scrollTo({ top, behavior: reduceMotion ? "auto" : "smooth" });
-    });
-  });
-
-  frames.forEach((frame, index) => {
-    frame.addEventListener("load", () => {
-      if (!frame.src) return;
-      playFrame(frame);
-      loadNext(index);
-    });
-  });
-
-  const startLater = () => setTimeout(startFrames, 1500);
-  if (document.readyState === "complete") startLater();
-  else window.addEventListener("load", startLater, { once: true });
-
-  updateTelas();
-}
-
-const flow = document.querySelector(".flow");
-
-if (flow) {
-  const steps = [...flow.querySelectorAll(".flow-step")];
-  const items = [...flow.querySelectorAll(".fw-list [data-at]")];
-  const loaders = [...flow.querySelectorAll("[data-load]")];
-  const typingBubble = flow.querySelector(".fw-typing");
-  const status = flow.querySelector("[data-flow-status]");
-  const input = flow.querySelector("[data-flow-input]");
-  const compose = flow.querySelector(".fw-compose");
-  const clamp = (value) => Math.min(1, Math.max(0, value));
-  const at = (element) => Number(element.dataset.at);
-  const isOut = (element) => element.classList.contains("fw-out");
-  items.forEach((element) => {
-    if (element.tagName === "P" && isOut(element)) element.dataset.text = element.firstChild.textContent.trim();
-  });
-  let lastKey = "";
-
-  const copy = steps[0].querySelector(".flow-copy");
-
+if (flowSteps.length) {
   const updateFlow = () => {
-    const stickyTop = parseFloat(getComputedStyle(copy).top);
-    const line = Number.isNaN(stickyTop) ? window.innerHeight * 0.6 : stickyTop + 1;
+    const line = window.innerHeight * 0.45;
     let scene = 0;
-    let local = 0;
-    steps.forEach((step, index) => {
-      const rect = step.getBoundingClientRect();
-      if (rect.top > line) return;
-      scene = index;
-      local = clamp((line - rect.top) / rect.height);
+    flowSteps.forEach((step, index) => {
+      if (step.getBoundingClientRect().top <= line) scene = index;
     });
-
-    const progress = scene + local;
-    const key = progress.toFixed(3);
-    if (key === lastKey) return;
-    lastKey = key;
-
-    steps.forEach((step, index) => step.classList.toggle("is-active", index === scene));
-    items.forEach((element) => {
-      element.classList.toggle("on", progress >= at(element));
-      if (isOut(element)) element.classList.toggle("read", progress >= at(element) + 0.1);
-    });
-    loaders.forEach((element) => element.classList.toggle("done", progress >= Number(element.dataset.load)));
-
-    const next = items.find((element) => progress < at(element));
-    const typing = Boolean(next && !isOut(next) && progress >= at(next) - 0.12);
-    typingBubble.classList.toggle("on", typing);
-    const statusText = typing ? "digitando…" : "online";
-    if (status.textContent !== statusText) status.textContent = statusText;
-    status.classList.toggle("is-typing", typing);
-
-    let draft = "";
-    if (next && next.dataset.text) {
-      const typed = clamp((progress - at(next) + 0.16) / 0.12);
-      draft = next.dataset.text.slice(0, Math.round(next.dataset.text.length * typed));
-    }
-    if (input.textContent !== draft) input.textContent = draft;
-    compose.classList.toggle("has-text", draft.length > 0);
+    flowSteps.forEach((step, index) => step.classList.toggle("is-active", index === scene));
   };
 
   let flowTicking = false;
@@ -389,10 +201,11 @@ const revealObserver = new IntersectionObserver(
 
 document.querySelectorAll(".reveal").forEach((el) => revealObserver.observe(el));
 
-function addChannel(list, href, label, value, blank) {
+function addChannel(list, href, label, value, blank, kind) {
   const item = document.createElement("li");
   const link = document.createElement("a");
   link.href = href;
+  if (kind) link.className = kind;
   if (blank) {
     link.target = "_blank";
     link.rel = "noopener noreferrer";
@@ -435,6 +248,7 @@ if (site.instagram) {
     label: "Instagram",
     value: `@${user}`,
     blank: true,
+    kind: "is-ghost",
   });
 }
 
@@ -453,6 +267,6 @@ if (site.linkedin) {
 if (channels.length && directList) {
   directList.hidden = false;
   channels.forEach((channel) => {
-    addChannel(directList, channel.href, channel.label, channel.value, channel.blank);
+    addChannel(directList, channel.href, channel.label, channel.value, channel.blank, channel.kind);
   });
 }

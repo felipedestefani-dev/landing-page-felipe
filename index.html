@@ -3,20 +3,20 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>North Company — Sites e sistemas</title>
-  <meta name="description" content="North Company faz sites e sistemas que colocam o seu negócio no mapa.">
-  <meta name="theme-color" content="#0a0910">
-  <link rel="icon" href="favicon.svg?v=2" type="image/svg+xml">
+  <title>Linha Criativa — Sites e sistemas</title>
+  <meta name="description" content="Linha Criativa faz sites e sistemas que colocam o seu negócio no mapa.">
+  <meta name="theme-color" content="#f4f1ea">
+  <link rel="icon" href="marca/favicon.png" type="image/png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=86">
+  <link rel="stylesheet" href="styles.css?v=100">
   <script>document.documentElement.classList.add("js")</script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "Organization",
-    "name": "North Company",
+    "name": "Linha Criativa",
     "description": "Sites e sistemas que colocam o seu negócio no mapa."
   }
   </script>
@@ -27,8 +27,8 @@
 
   <header class="header" id="topo">
     <div class="container header-inner">
-      <a class="logo" href="#topo">
-        <span>North Company</span>
+      <a class="logo" href="#topo" aria-label="Linha Criativa">
+        <img class="logo-mark" src="marca/icone-clara.png" alt="">
       </a>
       <nav class="nav" aria-label="Seções">
         <div id="menu" class="nav-links">
@@ -69,45 +69,34 @@
       <div class="container rail">
         <p class="label">Sites no ar</p>
         <ul class="sites">
-            <li><img src="projetos/achadinhos.png" alt="" height="36">Achadinhos Sumaré</li>
+            <li class="is-text">Central da Reversa</li>
             <li><img src="projetos/masterbu.png?v=2" alt="" height="36">Master Bu</li>
-            <li><img src="projetos/central.png" alt="" height="36">Central da Reversa</li>
-            <li><img src="projetos/larilash-escuro.png" alt="" height="36">Lari Lash Studio</li>
             <li><img src="projetos/goldpack.png" alt="" height="36">Goldpack</li>
+            <li class="is-text">Lari Lash Studio</li>
         </ul>
       </div>
     </section>
 
-    <section class="block telas" id="telas">
-      <div class="telas-pin">
-        <div class="container">
-          <div class="section-head telas-head">
-            <h2>Seu site em <span>qualquer tela.</span></h2>
-            <p class="dek">Celular, tablet ou computador: o site se ajeita sozinho em cada um.</p>
-            <div class="device-tabs" role="tablist" aria-label="Escolher a tela">
-              <button type="button" role="tab" aria-selected="true" aria-controls="device" data-device="celular">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/></svg>
-                Celular
-              </button>
-              <button type="button" role="tab" aria-selected="false" aria-controls="device" data-device="tablet">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M11 18h2"/></svg>
-                Tablet
-              </button>
-              <button type="button" role="tab" aria-selected="false" aria-controls="device" data-device="pc">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M2 20h20"/></svg>
-                Computador
-              </button>
-            </div>
-          </div>
-          <div class="device-stage">
-            <div class="device" id="device" role="tabpanel" data-device="celular">
-              <div class="device-screen">
-                <iframe class="is-active" data-src="demo/?v=6" data-screen="celular" data-width="390" title="Site de exemplo no celular"></iframe>
-                <iframe data-src="demo/?v=6" data-screen="tablet" data-width="820" title="Site de exemplo no tablet" inert></iframe>
-                <iframe data-src="demo/?v=6" data-screen="pc" data-width="1440" title="Site de exemplo no computador" inert></iframe>
-              </div>
-            </div>
-          </div>        </div>
+    <section class="block reveal" id="telas">
+      <div class="container">
+        <div class="section-head telas-head">
+          <h2>Seu site em <span>qualquer tela.</span></h2>
+          <p class="dek">Celular, tablet ou computador: o site se ajeita sozinho em cada um.</p>
+        </div>
+        <ul class="device-row">
+          <li>
+            <div class="shell shell-phone" aria-hidden="true"><span></span></div>
+            <h3>Celular</h3>
+          </li>
+          <li>
+            <div class="shell shell-tablet" aria-hidden="true"><span></span></div>
+            <h3>Tablet</h3>
+          </li>
+          <li>
+            <div class="shell shell-pc" aria-hidden="true"><span></span></div>
+            <h3>Computador</h3>
+          </li>
+        </ul>
       </div>
     </section>
 
@@ -148,126 +137,36 @@
           <h2>Como funciona</h2>
           <p class="dek">Do primeiro contato até o site no ar.</p>
         </div>
-        <div class="flow">
-          <div class="flow-stage">
-            <div class="fw" aria-label="Conversa de exemplo no WhatsApp">
-              <header class="fw-head">
-                <svg class="fw-back" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
-                <img src="demo/img/onda.svg" alt="">
-                <span class="fw-who"><strong>Onda Eletro</strong><small data-flow-status>online</small></span>
-                <span class="fw-tools" aria-hidden="true">
-                  <svg viewBox="0 0 24 24"><rect x="2.5" y="6" width="13" height="12" rx="3"/><path d="M15.5 10.5l6-3.5v10l-6-3.5z"/></svg>
-                  <svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>
-                </span>
-              </header>
-              <div class="fw-body">
-                <div class="fw-list">
-                  <span class="fw-day">Hoje</span>
-                  <p class="fw-msg fw-in" data-at="0.04">Oi! Tenho uma loja de eletro e eletrônicos e queria um site.<span class="fw-meta">09:12</span></p>
-                  <p class="fw-msg fw-in" data-at="0.2">Quero que o pessoal veja os produtos e o preço, e já chame no WhatsApp.<span class="fw-meta">09:12</span></p>
-                  <p class="fw-msg fw-out" data-at="0.42">Bora! Manda a logo e umas fotos dos produtos.<span class="fw-meta">09:14<svg class="fw-ticks" viewBox="0 0 17 11" aria-hidden="true"><path d="M1.5 6l3 3 6.5-7.5M7.5 9l6.5-7.5"/></svg></span></p>
-                  <div class="fw-msg fw-in fw-media" data-at="0.6">
-                    <div class="fw-album">
-                      <img src="demo/img/onda.svg" alt="">
-                      <img src="demo/img/p/air-fryer.webp" alt="">
-                      <img src="demo/img/p/caixa-som.webp" alt="">
-                      <span><img src="demo/img/p/cafeteira.webp" alt=""><b>+12</b></span>
-                    </div>
-                    <span class="fw-meta">09:15</span>
-                  </div>
-                  <p class="fw-msg fw-in" data-at="0.8"><span class="fw-colors"><i></i><i></i></span>As cores são ciano e preto.<span class="fw-meta">09:15</span></p>
-                  <p class="fw-msg fw-out" data-at="1.08">Começando agora! Já te mando como tá ficando.<span class="fw-meta">09:16<svg class="fw-ticks" viewBox="0 0 17 11" aria-hidden="true"><path d="M1.5 6l3 3 6.5-7.5M7.5 9l6.5-7.5"/></svg></span></p>
-                  <div class="fw-msg fw-out fw-media" data-at="1.3">
-                    <div class="fw-shot">
-                      <div class="fw-site">
-                        <div class="fs-top"><img src="demo/img/onda.svg" alt=""><b>Onda Eletro</b></div>
-                        <b class="fs-title">Produtos</b>
-                        <span class="fs-search">Buscar produtos</span>
-                        <div class="fs-grid">
-                          <div class="fs-card"><img src="demo/img/p/air-fryer.webp" alt=""><span>Fritadeira Air Fryer Philco</span><b>R$ 329,90</b><i>Comprar</i></div>
-                          <div class="fs-card"><img src="demo/img/p/caixa-som.webp" alt=""><span>Caixa de som Pulse</span><b>R$ 1.099,00</b><i>Comprar</i></div>
-                        </div>
-                      </div>
-                      <span class="fw-loading" data-load="1.48"><i></i></span>
-                    </div>
-                    <span class="fw-meta">10:40<svg class="fw-ticks" viewBox="0 0 17 11" aria-hidden="true"><path d="M1.5 6l3 3 6.5-7.5M7.5 9l6.5-7.5"/></svg></span>
-                  </div>
-                  <p class="fw-msg fw-out" data-at="1.66">Primeira versão pronta. O que achou?<span class="fw-meta">10:40<svg class="fw-ticks" viewBox="0 0 17 11" aria-hidden="true"><path d="M1.5 6l3 3 6.5-7.5M7.5 9l6.5-7.5"/></svg></span></p>
-                  <p class="fw-msg fw-in" data-at="2.1"><span class="fw-quote"><b>Você</b>Foto</span>Dá pra deixar o preço maior?<span class="fw-meta">10:52</span></p>
-                  <p class="fw-msg fw-out" data-at="2.3">Dá sim, já arrumo.<span class="fw-meta">10:53<svg class="fw-ticks" viewBox="0 0 17 11" aria-hidden="true"><path d="M1.5 6l3 3 6.5-7.5M7.5 9l6.5-7.5"/></svg></span></p>
-                  <div class="fw-msg fw-out fw-media" data-at="2.5">
-                    <div class="fw-shot">
-                      <div class="fw-site big-price">
-                        <div class="fs-top"><img src="demo/img/onda.svg" alt=""><b>Onda Eletro</b></div>
-                        <b class="fs-title">Produtos</b>
-                        <span class="fs-search">Buscar produtos</span>
-                        <div class="fs-grid">
-                          <div class="fs-card"><img src="demo/img/p/air-fryer.webp" alt=""><span>Fritadeira Air Fryer Philco</span><b>R$ 329,90</b><i>Comprar</i></div>
-                          <div class="fs-card"><img src="demo/img/p/caixa-som.webp" alt=""><span>Caixa de som Pulse</span><b>R$ 1.099,00</b><i>Comprar</i></div>
-                        </div>
-                      </div>
-                      <span class="fw-loading" data-load="2.64"><i></i></span>
-                    </div>
-                    <span class="fw-meta">10:58<svg class="fw-ticks" viewBox="0 0 17 11" aria-hidden="true"><path d="M1.5 6l3 3 6.5-7.5M7.5 9l6.5-7.5"/></svg></span>
-                  </div>
-                  <p class="fw-msg fw-out" data-at="2.72">Pronto, preço maior ✅<span class="fw-meta">10:58<svg class="fw-ticks" viewBox="0 0 17 11" aria-hidden="true"><path d="M1.5 6l3 3 6.5-7.5M7.5 9l6.5-7.5"/></svg></span></p>
-                  <p class="fw-msg fw-in" data-at="2.9">Agora sim 👍<span class="fw-meta">11:01</span></p>
-                  <p class="fw-msg fw-out" data-at="3.1">Tá no ar! 🚀<span class="fw-meta">11:20<svg class="fw-ticks" viewBox="0 0 17 11" aria-hidden="true"><path d="M1.5 6l3 3 6.5-7.5M7.5 9l6.5-7.5"/></svg></span></p>
-                  <div class="fw-msg fw-out fw-link" data-at="3.26">
-                    <span class="fw-card">
-                      <img src="demo/img/onda.svg" alt="">
-                      <span><strong>Onda Eletro</strong>Eletro e eletrônicos pra casa. Compre pelo WhatsApp.<small>ondaeletro.com.br</small></span>
-                    </span>
-                    <span class="fw-url">https://ondaeletro.com.br</span><span class="fw-meta">11:20<svg class="fw-ticks" viewBox="0 0 17 11" aria-hidden="true"><path d="M1.5 6l3 3 6.5-7.5M7.5 9l6.5-7.5"/></svg></span>
-                  </div>
-                  <p class="fw-msg fw-in" data-at="3.52">Vou mandar o link pro pessoal agora.<span class="fw-meta">11:22</span></p>
-                  <div class="fw-typing"><i></i><i></i><i></i></div>
-                </div>
-              </div>
-              <div class="fw-compose">
-                <span class="fw-field">
-                  <svg class="fw-emoji" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5a4.5 4.5 0 0 0 7 0M9 10h.01M15 10h.01"/></svg>
-                  <span class="fw-input" data-flow-input></span>
-                </span>
-                <span class="fw-send" aria-hidden="true">
-                  <svg class="fw-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg>
-                  <svg class="fw-plane" viewBox="0 0 24 24"><path d="M3.4 20.4l17.4-7.5a1 1 0 0 0 0-1.8L3.4 3.6a.9.9 0 0 0-1.3 1l1.6 6.1 9.3 1.3-9.3 1.3-1.6 6.1a.9.9 0 0 0 1.3 1z"/></svg>
-                </span>
-              </div>
+        <ol class="flow-steps">
+          <li class="flow-step is-active">
+            <div class="flow-copy">
+              <span class="flow-num">01</span>
+              <h3>O pedido chega</h3>
+              <p>Conta o que a empresa faz e o que precisa aparecer no site.</p>
             </div>
-          </div>
-
-          <ol class="flow-steps">
-            <li class="flow-step is-active">
-              <div class="flow-copy">
-                <span class="flow-num">01</span>
-                <h3>O pedido chega</h3>
-                <p>Conta o que a empresa faz e o que precisa aparecer no site.</p>
-              </div>
-            </li>
-            <li class="flow-step">
-              <div class="flow-copy">
-                <span class="flow-num">02</span>
-                <h3>O site é montado</h3>
-                <p>A página sai com os textos, as fotos e as cores escolhidas.</p>
-              </div>
-            </li>
-            <li class="flow-step">
-              <div class="flow-copy">
-                <span class="flow-num">03</span>
-                <h3>A revisão</h3>
-                <p>Não curtiu alguma coisa? É só falar que muda.</p>
-              </div>
-            </li>
-            <li class="flow-step">
-              <div class="flow-copy">
-                <span class="flow-num">04</span>
-                <h3>Fica online</h3>
-                <p>O site vai pro ar e o link já pode ir pra todo mundo.</p>
-              </div>
-            </li>
-          </ol>
-        </div>
+          </li>
+          <li class="flow-step">
+            <div class="flow-copy">
+              <span class="flow-num">02</span>
+              <h3>O site é montado</h3>
+              <p>A página sai com os textos, as fotos e as cores escolhidas.</p>
+            </div>
+          </li>
+          <li class="flow-step">
+            <div class="flow-copy">
+              <span class="flow-num">03</span>
+              <h3>A revisão</h3>
+              <p>Não curtiu alguma coisa? É só falar que muda.</p>
+            </div>
+          </li>
+          <li class="flow-step">
+            <div class="flow-copy">
+              <span class="flow-num">04</span>
+              <h3>Fica online</h3>
+              <p>O site vai pro ar e o link já pode ir pra todo mundo.</p>
+            </div>
+          </li>
+        </ol>
       </div>
     </section>
 
@@ -278,17 +177,6 @@
           <p class="dek">Todos estão funcionando. Pode clicar e dar uma olhada.</p>
         </div>
         <ul class="projects" data-spotlight data-scroll-in>
-          <li>
-            <a class="project glow" href="https://achadinhossumare.vercel.app" target="_blank" rel="noopener noreferrer">
-              <img class="project-logo" src="projetos/achadinhos.png" alt="">
-              <span class="project-copy">
-                <span class="project-tag">Catálogo</span>
-                <h3>Achadinhos Sumaré</h3>
-                <p>Catálogo de produtos com preço baixo.</p>
-              </span>
-              <span class="project-chevron" aria-hidden="true"></span>
-            </a>
-          </li>
           <li>
             <a class="project glow" href="https://masterbu.vercel.app" target="_blank" rel="noopener noreferrer">
               <img class="project-logo" src="projetos/masterbu.png?v=2" alt="">
@@ -358,9 +246,9 @@
   </main>
 
   <footer class="footer">
-    <p class="footer-mark" aria-hidden="true">North Company</p>
+    <img class="footer-mark" src="marca/logo-clara.png" alt="">
   </footer>
 
-  <script src="main.js?v=34"></script>
+  <script src="main.js?v=37"></script>
 </body>
 </html>
