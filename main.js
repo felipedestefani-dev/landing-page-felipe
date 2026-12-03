@@ -2,7 +2,7 @@
 const site = {
   email: "",
   whatsapp: "5519989599014",
-  instagram: "linhaacriativadigital",
+  instagram: "linhacriativadigital",
   linkedin: "",
 };
 
