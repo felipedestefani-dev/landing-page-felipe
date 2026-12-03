@@ -16,6 +16,7 @@ function setMenu(open) {
   document.body.classList.toggle("nav-open", open);
   toggle.setAttribute("aria-expanded", String(open));
   menuLabel.textContent = open ? "Fechar menu" : "Abrir menu";
+  if (open) header.classList.remove("is-away");
 }
 
 toggle.addEventListener("click", () => {
@@ -23,7 +24,14 @@ toggle.addEventListener("click", () => {
 });
 
 menu.addEventListener("click", (event) => {
-  if (event.target.closest("a")) setMenu(false);
+  const link = event.target.closest("a");
+  if (!link) return;
+  const id = link.getAttribute("href");
+  const target = id && id.startsWith("#") ? document.querySelector(id) : null;
+  setMenu(false);
+  if (!target) return;
+  event.preventDefault();
+  target.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
 });
 
 document.addEventListener("keydown", (event) => {
@@ -38,8 +46,17 @@ const progress = document.querySelector(".scroll-progress");
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
+let lastScrollY = window.scrollY;
+
 function onScroll() {
-  header.classList.toggle("is-scrolled", window.scrollY > 8);
+  const y = window.scrollY;
+  const menuOpen = document.body.classList.contains("nav-open");
+  header.classList.toggle("is-scrolled", y > 8);
+  if (menuOpen && Math.abs(y - lastScrollY) > 8) setMenu(false);
+  if (menuOpen || y < 64) header.classList.remove("is-away");
+  else if (y > lastScrollY + 8) header.classList.add("is-away");
+  else if (y < lastScrollY - 8) header.classList.remove("is-away");
+  lastScrollY = y;
   const max = document.documentElement.scrollHeight - window.innerHeight;
   progress.style.setProperty("--progress", max > 0 ? String(window.scrollY / max) : "0");
 }
@@ -210,6 +227,12 @@ function addChannel(list, href, label, value, blank, kind) {
     link.target = "_blank";
     link.rel = "noopener noreferrer";
   }
+  if (kind === "is-ghost") {
+    link.insertAdjacentHTML(
+      "afterbegin",
+      '<svg class="ig-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="3.4" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="17.2" cy="6.8" r="0.9" fill="currentColor"/></svg>'
+    );
+  }
   const name = document.createElement("strong");
   name.textContent = label;
   const detail = document.createElement("span");
@@ -218,6 +241,22 @@ function addChannel(list, href, label, value, blank, kind) {
   item.append(link);
   list.append(item);
 }
+
+function whatsappHref() {
+  if (!site.whatsapp) return "";
+  const digits = site.whatsapp.replace(/\D/g, "");
+  const texto = "Oi! Quero fazer um orçamento de site.";
+  return `https://wa.me/${digits}?text=${encodeURIComponent(texto)}`;
+}
+
+const orcamento = whatsappHref();
+
+document.querySelectorAll("[data-whatsapp]").forEach((link) => {
+  if (!orcamento) return;
+  link.href = orcamento;
+  link.target = "_blank";
+  link.rel = "noopener noreferrer";
+});
 
 const channels = [];
 
@@ -230,11 +269,9 @@ if (site.email) {
   });
 }
 
-if (site.whatsapp) {
-  const digits = site.whatsapp.replace(/\D/g, "");
-  const texto = "Oi! Quero fazer um orçamento de site.";
+if (orcamento) {
   channels.push({
-    href: `https://wa.me/${digits}?text=${encodeURIComponent(texto)}`,
+    href: orcamento,
     label: "Faça seu orçamento",
     value: "",
     blank: true,
@@ -244,7 +281,7 @@ if (site.whatsapp) {
 if (site.instagram) {
   const user = site.instagram.replace(/^@/, "").trim();
   channels.push({
-    href: `https://instagram.com/${user}`,
+    href: `https://www.instagram.com/${user}/`,
     label: "Instagram",
     value: `@${user}`,
     blank: true,
